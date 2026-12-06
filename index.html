@@ -1164,7 +1164,7 @@ var NADAYOJI_GALLERY = {"camera9-w330-1.jpeg":"images/nadayoji-embedded-001.jpg"
     const galleryMap = (typeof window.NADAYOJI_GALLERY === 'object' && window.NADAYOJI_GALLERY) ? window.NADAYOJI_GALLERY : ((typeof NADAYOJI_GALLERY === 'object' && NADAYOJI_GALLERY) ? NADAYOJI_GALLERY : {});
     const resolveImage = file => {
         const v = galleryMap[file];
-        if (typeof v === 'string' && v.startsWith('data:image/')) return v;
+        if (typeof v === 'string' && v.trim()) return v;
         if (/^nadayoji-cams-assets\/[a-zA-Z0-9._-]+\.(?:webp|jpg|jpeg|png)$/i.test(file)) return file;
         if (/^camera2-[1-6]\.jpeg$/i.test(file)) return 'images/' + file;
         if (/^images\/[a-zA-Z0-9._-]+\.(?:webp|jpg|jpeg|png)$/i.test(file)) return file;
@@ -1348,4 +1348,3 @@ var NADAYOJI_GALLERY = {"camera9-w330-1.jpeg":"images/nadayoji-embedded-001.jpg"
 }
 .browse-cameras-card .photo-placeholder > *{position:relative;z-index:1}
 </style>
-
