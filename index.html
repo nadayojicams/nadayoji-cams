@@ -557,9 +557,87 @@ var NADAYOJI_GALLERY = {"camera9-w330-1.jpeg":"images/nadayoji-embedded-001.jpg"
 .browse-cameras-card .actions{grid-template-columns:1fr 1fr}
 .browse-cameras-card .actions a:first-child{grid-column:1/-1}
 </style>
+<style id="nadayoji-logo-watermark-exclusion-final">
+/* Brand logo artwork stays clean; watermarks belong only on camera product photos. */
+.logo, .logo-mini, header .brand img, .hero > img.logo {
+  isolation: isolate !important;
+}
+.logo::after, .logo-mini::after, header .brand::after, .hero::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Center the budget-camera card glow precisely within its image panel. */
+.browse-cameras-card .photo-placeholder{
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+  background:linear-gradient(145deg,#202020,#101010) !important;
+}
+.browse-cameras-card .photo-placeholder::before{
+  content:"" !important;
+  position:absolute !important;
+  z-index:-1 !important;
+  left:50% !important;
+  top:50% !important;
+  width:88% !important;
+  height:58% !important;
+  transform:translate(-50%,-50%) !important;
+  border-radius:50% !important;
+  pointer-events:none !important;
+  background:radial-gradient(ellipse at center,rgba(255,79,163,.24) 0%,rgba(255,79,163,.10) 38%,transparent 72%) !important;
+}
+.browse-cameras-card .photo-placeholder > *{position:relative;z-index:1}
+
+
+/* Mobile ticker fix: keep every label fully visible on narrow screens. */
+@media (max-width: 650px) {
+  .ticker {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px 16px !important;
+    padding: 13px 12px !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-align: center !important;
+    line-height: 1.8 !important;
+    font-size: 8px !important;
+    letter-spacing: 1px !important;
+  }
+  .ticker span {
+    display: inline-block !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+}
+
+</style>
+
+<style id="mobile-floating-logo-only">
+/* On phones, hide the brand text only after the logo becomes the floating mark. */
+@media (max-width: 650px) {
+  header .brand.scrolled span {
+    display: none !important;
+  }
+  header .brand.scrolled {
+    gap: 0 !important;
+    padding: 6px 10px !important;
+  }
+  header .brand.scrolled .logo-mini {
+    display: block !important;
+    width: 130px !important;
+    min-width: 130px !important;
+    height: auto !important;
+    max-height: 60px !important;
+  }
+}
+</style>
+
 </head>
 <body>
-<header><a class="brand" href="#top"><img alt="NADAYOJI CAMS" class="logo-mini" src="images/nadayoji-embedded-071.jpg"/><span>NADAYOJI.CAMS</span></a><nav><a href="#shop">SHOP</a><a href="#shipping">SHIPPING</a><a href="#rules">RULES</a><a href="#about">ABOUT</a><a href="https://carousell.app.link/7INQNQwmr5b" rel="noopener" target="_blank">CAROUSELL ↗</a><a href="https://www.instagram.com/nadayoji.cams/" rel="noopener" target="_blank">IG ↗</a><a href="https://www.facebook.com/nadayoji.cams/" rel="noopener" target="_blank">FB ↗</a></nav></header>
+<header><a class="brand" href="#top"><img alt="NADAYOJI.CAMS" class="logo-mini" src="images/nadayoji-embedded-071.jpg"/><span>NADAYOJI CAMS</span></a><nav><a href="#shop">SHOP</a><a href="#shipping">SHIPPING</a><a href="#rules">RULES</a><a href="#about">ABOUT</a><a href="https://carousell.app.link/7INQNQwmr5b" rel="noopener" target="_blank">CAROUSELL ↗</a><a href="https://www.instagram.com/nadayoji.cams/" rel="noopener" target="_blank">IG ↗</a><a href="https://www.facebook.com/nadayoji.cams/" rel="noopener" target="_blank">FB ↗</a></nav></header>
 <section class="hero" id="top"><img alt="NADAYOJI.CAMS" class="logo" src="images/nadayoji-embedded-072.jpg"/><div class="eyebrow">[ PH-BASED DIGICAM SHOP ]</div><h1>YOUR NEXT <span>DIGICAM.</span></h1><p>Point. Shoot. Keep the memory.</p><p>Curated compact digital cameras, nostalgic point-and-shoots, and pocket-sized photo makers — checked before listing and ready for a new owner.</p><p class="badges">🇵🇭 PH-BASED  •  🌎 WORLDWIDE SHIPPING  •  ₱ PHP</p><a class="btn" href="#shop">ENTER THE DIGICAM SHOP ↓</a></section>
 <div class="ticker"><span>📷 DIGICAMS</span><span>♡ TESTED UNITS</span><span>🇵🇭 PH BASED</span><span>🌎 WORLDWIDE SHIPPING</span><span>✦ NOSTALGIA IN YOUR POCKET</span></div>
 <section class="section" id="shop"><div class="heading"><div class="tag">[ CAMERA COUNTER ]</div><h2>SHOP DIGICAMS</h2><p>Find a pocket camera that fits your style.</p><p class="sample-photo-note">DM <a href="https://www.instagram.com/nadayoji.cams/" rel="noopener" target="_blank">@nadayoji.cams</a> FOR SAMPLE PHOTOS.</p></div>
@@ -1316,35 +1394,3 @@ var NADAYOJI_GALLERY = {"camera9-w330-1.jpeg":"images/nadayoji-embedded-001.jpg"
 })();
 </script>
 </body></html>
-<style id="nadayoji-logo-watermark-exclusion-final">
-/* Brand logo artwork stays clean; watermarks belong only on camera product photos. */
-.logo, .logo-mini, header .brand img, .hero > img.logo {
-  isolation: isolate !important;
-}
-.logo::after, .logo-mini::after, header .brand::after, .hero::after {
-  content: none !important;
-  display: none !important;
-}
-
-/* Center the budget-camera card glow precisely within its image panel. */
-.browse-cameras-card .photo-placeholder{
-  position:relative !important;
-  isolation:isolate !important;
-  overflow:hidden !important;
-  background:linear-gradient(145deg,#202020,#101010) !important;
-}
-.browse-cameras-card .photo-placeholder::before{
-  content:"" !important;
-  position:absolute !important;
-  z-index:-1 !important;
-  left:50% !important;
-  top:50% !important;
-  width:88% !important;
-  height:58% !important;
-  transform:translate(-50%,-50%) !important;
-  border-radius:50% !important;
-  pointer-events:none !important;
-  background:radial-gradient(ellipse at center,rgba(255,79,163,.24) 0%,rgba(255,79,163,.10) 38%,transparent 72%) !important;
-}
-.browse-cameras-card .photo-placeholder > *{position:relative;z-index:1}
-</style>
